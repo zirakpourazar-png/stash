@@ -1,67 +1,71 @@
-# Stash
+# Stash 💰
 
-A quiet place for your money.
+Kişisel harcama takip uygulaması. Progressive Web App (PWA) — ana ekrana eklenebilir, internet olmadan çalışır, veriler cihazda kalır.
 
-A minimal personal budget tracker. No accounts, no servers, no analytics — your data stays in your browser. Installable to the home screen as a PWA on iOS and Android.
+## Özellikler
 
-**Live:** [zirakpourazar-png.github.io/stash](https://zirakpourazar-png.github.io/stash/)
+**Bütçe yapısı**
+- Mevcut nakit + aylık gelir → toplam bütçe
+- Fixed / Variable / Savings olarak üç ana bölüm, her birinin ayrı bütçesi ve progress bar'ı
+- Kalan bakiye her zaman üstte görünür
+
+**Limitler**
+- Günlük ve haftalık global limit
+- Her kategoriye ayrı günlük/haftalık limit
+- Limit aşımı kırmızıya döner
+
+**Günlük takip**
+- Her gün ayrı satır, tıklayınca o günün harcamaları açılır
+- Bugün ve bu hafta ne kadar harcandığı / ne kadar kaldığı anlık
+
+**Kategoriler**
+- 15 hazır kategori (Kira, Market, Yakıt, Kafe vb.) Fixed/Variable/Savings altında gruplu gelir
+- Kendi kategorini ekleyebilirsin (Carwash, Supplement, ne olursa) — istediğin türe, renge, limite
+- Ekle ekranında kategoriler tür başlıkları altında düzenli görünür
+
+**İstatistik**
+- Günlük grafik (son 30 gün)
+- Haftalık grafik (son 8 hafta)
+- Ortalama aktif gün + en yüksek gün
+
+## Kurulum (GitHub Pages)
+
+### 1. Dosyaları yükle
+Repo'nun root klasörüne şunları koy:
+```
+stash/
+├── index.html
+├── manifest.json
+├── sw.js
+├── icon-192.png
+├── icon-512.png
+├── 404.html
+├── .gitignore
+└── README.md
+```
+GitHub web UI: repo → `Add file` → `Upload files` → sürükle-bırak → `Commit changes`.
+
+> Not: `stash_preview.html` GitHub'a YÜKLENMEZ — sadece chat içinde önizleme için. Yükleme listesinde yok.
+
+### 2. GitHub Pages'i aç
+Repo → `Settings` → `Pages` → Source: `Deploy from a branch` → Branch: `main` / `(root)` → `Save`.
+
+Adres: `https://[kullanıcıadın].github.io/stash/`
+
+### 3. Ana ekrana ekle
+- **iPhone:** Safari → Paylaş → Ana Ekrana Ekle
+- **Android:** Chrome → ⋮ → Ana ekrana ekle
+
+## Güncelleme yaparken
+`sw.js` içindeki `CACHE` versiyonunu artır (`stash-v3` → `stash-v4`). Böylece eski cache temizlenir, kullanıcı yeni versiyonu görür. HTML zaten network-first olduğu için çoğu güncelleme otomatik gelir.
+
+## Teknik
+| | |
+|---|---|
+| Framework | Vanilla JS, sıfır dependency |
+| Veri | localStorage (cihazda kalır) |
+| Font | Outfit + JetBrains Mono |
+| Tema | Navy `#0A0E1A` + Amber `#D4A574` |
 
 ---
-
-## What it does
-
-- Set a monthly budget across three categories: **Fixed**, **Variable**, **Savings**
-- Log spending in seconds — amount, category, optional note, date
-- Watch the budget bars fill as the month goes on
-- See trends: daily spending across the last 30 days, weekly across the last 8 weeks
-- Pick a currency: ₺, $, €, £, ¥
-- Roll the period forward when a new month starts
-
-## Why
-
-Most budget apps want your bank credentials, send notifications, and try to monetize your attention. Stash is the opposite: a single HTML file you can audit, no network calls except the font CDN, and the UI gets out of the way.
-
-## Stack
-
-- Vanilla HTML, CSS, and JavaScript — no build step, no dependencies
-- `localStorage` for persistence
-- Service worker for offline use and home-screen install
-- SVG charts drawn by hand
-- Outfit (UI) + JetBrains Mono (numerals)
-
-## Install
-
-Open the live URL on your phone:
-
-- **iOS:** Safari → Share → Add to Home Screen
-- **Android:** Chrome → menu → Install app
-
-The app then runs full-screen, offline-capable, like a native app.
-
-## Run locally
-
-```bash
-git clone https://github.com/zirakpourazar-png/stash.git
-cd stash
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000` in the browser. A static server is required (not `file://`) because of the service worker.
-
-## Data
-
-Everything lives in `localStorage` under the key `stash:v1`. To export, paste this in the browser console:
-
-```js
-copy(localStorage.getItem('stash:v1'))
-```
-
-To wipe, use the in-app **Clear all data** button under Settings.
-
-## Author
-
-Built by [Dr. Amir Reza Zirakpourazar](https://github.com/zirakpourazar-png) — emergency medicine, side projects, İzmir.
-
-## License
-
-MIT
+*Stash — köşede sakla, her zaman bil.*
